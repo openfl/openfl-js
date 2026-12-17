@@ -1016,6 +1016,9 @@ class AS3ExternsGenerator {
 				return true;
 			}
 		}
+		if (classField.name == "valueOf") {
+			return true;
+		}
 
 		if (classType != null && classType.isInterface) {
 			if (classField.kind.equals(FieldKind.FMethod(MethNormal)) && eregAccessor.match(classField.name)) {
