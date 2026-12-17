@@ -258,20 +258,26 @@ class AS3ExternsGenerator {
 			result.add(' $packageName');
 		}
 		result.add(' {\n');
+		var superClassType:ClassType = null;
+		var includeFieldsFrom:ClassType = null;
+		if (classType.superClass != null) {
+			superClassType = classType.superClass.t.get();
+			if (shouldSkipBaseType(superClassType, true)) {
+				includeFieldsFrom = superClassType;
+				superClassType = null;
+			}
+		}
 		result.add(generateClassTypeImports(classType));
+		if (includeFieldsFrom != null) {
+			result.add(generateClassTypeImports(includeFieldsFrom));
+		}
 		result.add(generateMetadata(classType.meta, ""));
 		result.add(generateExcludeMetadata(classType, params, ""));
 		result.add(generateDocs(classType.doc, true, ""));
 		var className = baseTypeToUnqualifiedName(classType, params, false);
 		result.add('public class $className');
-		var includeFieldsFrom:ClassType = null;
-		if (classType.superClass != null) {
-			var superClassType = classType.superClass.t.get();
-			if (shouldSkipBaseType(superClassType, true)) {
-				includeFieldsFrom = superClassType;
-			} else {
-				result.add(' extends ${baseTypeToQname(superClassType, classType.superClass.params)}');
-			}
+		if (superClassType != null) {
+			result.add(' extends ${baseTypeToQname(superClassType, classType.superClass.params)}');
 		}
 		var interfaces = classType.interfaces;
 		var foundFirstInterface = false;
