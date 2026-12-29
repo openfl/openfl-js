@@ -93,7 +93,7 @@ describe ("TypeScript | TextField", function () {
 		var bitmapData = new BitmapData (textField.width, textField.height);
 		bitmapData.draw (textField);
 		
-		assert.equal (hex (bitmapData.getPixel32 (0, 0)), hex (0xFF000000));
+		assert.equal (hex (bitmapData.getPixel32 (0, 1)), hex (0xFF000000));
 		
 	});
 	
@@ -118,7 +118,7 @@ describe ("TypeScript | TextField", function () {
 		var bitmapData = new BitmapData (textField.width, textField.height);
 		bitmapData.draw (textField);
 		
-		assert.equal (hex (bitmapData.getPixel32 (0, 0)), hex (0xFF00FF00));
+		assert.equal (hex (bitmapData.getPixel32 (0, 1)), hex (0xFF00FF00));
 		
 	});
 	

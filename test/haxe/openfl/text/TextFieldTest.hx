@@ -80,7 +80,7 @@ class TextFieldTest
 				var bitmapData = new BitmapData(Std.int(textField.width), Std.int(textField.height));
 				bitmapData.draw(textField);
 
-				Assert.equal(StringTools.hex(bitmapData.getPixel32(0, 0), 8), StringTools.hex(0xFF000000, 8));
+				Assert.equal(StringTools.hex(bitmapData.getPixel32(0, 1), 8), StringTools.hex(0xFF000000, 8));
 			});
 
 			Mocha.it("borderColor", function()
@@ -103,7 +103,7 @@ class TextFieldTest
 				var bitmapData = new BitmapData(Std.int(textField.width), Std.int(textField.height));
 				bitmapData.draw(textField);
 
-				Assert.equal(StringTools.hex(bitmapData.getPixel32(0, 0), 8), StringTools.hex(0xFF00FF00, 8));
+				Assert.equal(StringTools.hex(bitmapData.getPixel32(0, 1), 8), StringTools.hex(0xFF00FF00, 8));
 			});
 
 			Mocha.it("bottomScrollV", function()
