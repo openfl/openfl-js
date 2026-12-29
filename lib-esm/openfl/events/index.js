@@ -20,6 +20,8 @@ export { default as ProgressEvent } from "./ProgressEvent";
 export { default as RenderEvent } from "./RenderEvent";
 export { default as SampleDataEvent } from "./SampleDataEvent";
 export { default as SecurityErrorEvent } from "./SecurityErrorEvent";
+export { default as SoftKeyboardEvent } from "./SoftKeyboardEvent";
+export { default as SoftKeyboardTrigger } from "./SoftKeyboardTrigger";
 export { default as TextEvent } from "./TextEvent";
 export { default as TimerEvent } from "./TimerEvent";
 export { default as TouchEvent } from "./TouchEvent";

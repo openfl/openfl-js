@@ -1,0 +1,4 @@
+export default {
+	CONTENT_TRIGGERED: 0,
+	USER_TRIGGERED: 1
+};
